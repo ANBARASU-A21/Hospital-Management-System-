@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Billing{% endblock title %}
+{% block body %}
+<div class="container mt-4">
+  <h2>Billing</h2>
+
+  <!-- Generate Bill Form -->
+  <form method="POST" class="mb-3">
+    <input class="form-control" name="patient_id" placeholder="Patient ID" required><br>
+    <input class="form-control" name="room_charges" placeholder="Room charges" required><br>
+    <input class="form-control" name="treatment_charges" placeholder="Treatment charges" required><br>
+    <input class="form-control" name="medicine_charges" placeholder="Medicine charges" required><br>
+    <button class="btn btn-dark btn-block">Generate Bill</button>
+  </form>
+
+  <h4>Billing Records</h4>
+  <table class="table table-striped">
+    <thead class="thead-dark">
+      <tr>
+        <th>ID</th>
+        <th>Patient ID</th>
+        <th>Total</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for b in bills %}
+      <tr>
+        <td>{{ b.bill_id }}</td>
+        <td>{{ b.patient_id }}</td>
+        <td>{{ '%.2f'|format(b.total_amount) }}</td>
+        <td>{{ b.billing_date }}</td>
+
+        <!-- Payment Status -->
+        <td>
+          {% if b.payment_status == 'Paid' %}
+            <span class="badge badge-success">Paid</span>
+          {% else %}
+            <span class="badge badge-warning">Pending</span>
+          {% endif %}
+        </td>
+
+        <!-- Actions -->
+        <td>
+          <!-- If Pending → show Pay Now button -->
+          {% if b.payment_status == 'Pending' %}
+            <a href="/billing/pay/{{ b.bill_id }}" class="btn btn-sm btn-success">Pay Now</a>
+          {% endif %}
+
+          <!-- Delete bill (Admin/Admin-only normally) -->
+          <a href="/billing/delete/{{ b.bill_id }}" class="btn btn-sm btn-danger">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+
+  </table>
+</div>
+{% endblock body %}

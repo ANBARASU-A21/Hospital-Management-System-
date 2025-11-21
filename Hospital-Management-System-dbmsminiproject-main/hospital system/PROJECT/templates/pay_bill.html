@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block title %}Pay Bill{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+  <h2 class="mb-3">Pay Your Bill</h2>
+
+  <div class="card p-4 shadow">
+      <p><strong>Bill ID:</strong> {{ bill.bill_id }}</p>
+      <p><strong>Total Amount:</strong> ₹ {{ "%.2f"|format(bill.total_amount) }}</p>
+      <p><strong>Status:</strong> {{ bill.payment_status }}</p>
+      
+      {% if bill.payment_status == "Pending" %}
+      <hr>
+
+      <h4>Select Payment Method</h4>
+
+      <form method="POST">
+
+          <!-- PAYMENT METHOD -->
+          <div class="form-group">
+              <select class="form-control" name="method" required>
+                  <option value="" disabled selected>Select Payment Method</option>
+                  <option value="card">Credit/Debit Card</option>
+                  <option value="upi">UPI</option>
+              </select>
+          </div>
+
+          <!-- CARD PAYMENT -->
+          <div id="cardDetails" style="display:none;">
+              <input class="form-control mb-2" name="card_number" placeholder="Card Number">
+              <input class="form-control mb-2" name="card_name" placeholder="Card Holder Name">
+              <input class="form-control mb-2" name="expiry" placeholder="Expiry Date (MM/YY)">
+              <input class="form-control mb-2" name="cvv" placeholder="CVV">
+          </div>
+
+          <!-- UPI PAYMENT -->
+          <div id="upiDetails" style="display:none;">
+              <input class="form-control mb-2" name="upi_id" placeholder="UPI ID (e.g. name@upi)">
+          </div>
+
+          <button class="btn btn-success btn-block">Pay Now</button>
+          <a href="/billing" class="btn btn-secondary btn-block">Cancel</a>
+      </form>
+
+      <script>
+      const methodSelect = document.querySelector('select[name="method"]');
+      const cardBox = document.getElementById('cardDetails');
+      const upiBox = document.getElementById('upiDetails');
+
+      methodSelect.addEventListener('change', function() {
+          if (this.value === "card") {
+              cardBox.style.display = "block";
+              upiBox.style.display = "none";
+          } else if (this.value === "upi") {
+              upiBox.style.display = "block";
+              cardBox.style.display = "none";
+          }
+      });
+      </script>
+
+      {% else %}
+      <div class="alert alert-success">This bill is already paid.</div>
+      <a href="/billing" class="btn btn-primary">Back</a>
+      {% endif %}
+  </div>
+</div>
+{% endblock %}

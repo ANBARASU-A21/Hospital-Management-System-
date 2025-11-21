@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="static/css/virtualregister.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css">
+
+    {% block css %}
+    {% endblock css %}
+
+    <title>
+        {% block title %}
+        {% endblock title %}
+    </title>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand" href="/">H.M.S</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mr-auto">
+
+                <li class="nav-item active">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
+
+                {% if current_user.usertype=="Doctor" %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="/doctors">Doctors</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/bookings">Booking Details</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/details">Patients Details</a>
+                    </li>
+
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="/patients">Patients Booking</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/bookings">Booking Details</a>
+                    </li>
+                {% endif %}
+
+                <!-- NEW FUNCTIONAL PAGES -->
+                <li class="nav-item">
+                    <a class="nav-link" href="/rooms">Rooms</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/treatments">Treatments</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/billing">Billing</a>
+                </li>
+
+                {% if current_user.is_authenticated %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown">
+                            Welcome {{current_user.username}}
+                        </a>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="/logout">Logout</a>
+                        </div>
+                    </li>
+                {% else %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown">
+                            Authentication
+                        </a>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="/signup">Signup</a>
+                            <a class="dropdown-item" href="/login">Login</a>
+                        </div>
+                    </li>
+                {% endif %}
+
+            </ul>
+
+            <form class="form-inline my-2 my-lg-0" action="/search" method="post">
+                <input class="form-control mr-sm-2" type="search" placeholder="Department" name="search">
+                <button class="btn btn-outline-light" type="submit">Search</button>
+            </form>
+        </div>
+    </nav>
+
+    {% block body %}
+    {% endblock body %}
+
+    <div class="card text-white bg-dark mt-4">
+        <div class="card-header">Done By:</div>
+        <div class="card-body">
+            <h5 class="card-title">Anbarasu.A</h5>
+            <h5 class="card-title">PES2UG23CS067</h5>
+            <p class="card-text">
+                A web-based Hospital Management System designed to streamline patient booking, doctor allocation, and appointment tracking.
+            </p>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
